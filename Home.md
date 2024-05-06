@@ -1,0 +1,1 @@
+LingoTune is an interactive language learning app designed to make learning new languages engaging and accessible to users of all skill levels. The app offers lessons in one language, Spanish, incorporates games for vocabulary practice, and utilizes APIs to enhance the learning experience.
