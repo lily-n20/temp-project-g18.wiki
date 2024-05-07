@@ -1,24 +1,42 @@
-// Function to retrieve playlist
-exports.getPlaylist = functions.https.onRequest(async (request, response) => {
-  const storageBucket = admin.storage().bucket();
-  const prefix = "testPlaylist/";
-  const fileList = [];
+`// Function to retrieve playlist`
 
-  // List files in the specified folder
-  const options = {
-    prefix: prefix,
-  };
-  const [files] = await storageBucket.getFiles(options);
-  files.forEach((file) => {
-    // Get just the file name, not the full path
-    const fileName = file.name.replace(prefix, "");
-    fileList.push(fileName);
-  });
+`exports.getPlaylist = functions.https.onRequest(async (request, response) => {`
+ 
+ `const storageBucket = admin.storage().bucket();`
+  
+`const prefix = "testPlaylist/";`
+  
+`const fileList = [];`
 
-  response.json(fileList);
-});
+  
+`// List files in the specified folder`
+  
+`const options = {`
+    
+`prefix: prefix,`
+  
+`};`
+  
+`const [files] = await storageBucket.getFiles(options);`
+  
+`files.forEach((file) => {`
+    
+`// Get just the file name, not the full path`
+    
+`const fileName = file.name.replace(prefix, "");`
+    
+`fileList.push(fileName);`
+  
+`});`
+
+  
+`response.json(fileList);`
+
+`});`
 
 The purpose of the cloud function is to retrieve a list of filenames, in our case .mp4 files, from a specified directory within our Firebase Storage bucket. 
+
+***
 
 ## **Functionality Breakdown**
 ### **Initialization:**
