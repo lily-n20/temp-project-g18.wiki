@@ -1,0 +1,1 @@
+![](https://github.com/lily-n20/temp-project-g18/blob/main/samples/DatabaseSchema.png)
